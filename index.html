@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css.css">
+    <title>Feel The Focus</title>
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <div class="projectsPanel panel">
+            <div class="headingDiv">
+                <h2>Projects</h2>
+            </div>
+
+            <div id="projectsList">
+                <button class="projectBtn">Project 1</button>
+                <button class="projectBtn">Project 2</button>
+                <button class="projectBtn">Project 3</button>
+                <button class="projectBtn">Project 4</button>
+                <button class="projectBtn">Project 5</button>
+            </div>
+
+            <button id="addProjectBtn">+ - Add Project</button>
+
+        </div>
+
+
+
+        <div class="panel middlePanel">
+            <div class="headingDiv">
+                <h2 id="middleHeading">Project 1</h2>
+            </div>
+
+
+            <div id="projectPanel">
+                <form id="addTaskForm">
+                    <input type="text" name="taskName" id="taskNameInput" placeholder="Add a new task ...">
+                    <button id="addTaskBtn" >+</button>
+                </form>
+
+                <div id="taskList">
+                    
+                </div>
+            </div>
+
+
+
+            <div id="addProjectPanel">
+                <form id="addProjectForm">
+                    <input type="text" name="projectName" id="projectNameInput" placeholder="Enter Project Name">
+                    <button id="saveProjectBtn">Add Project</button>
+                </form>
+            </div>
+        </div>
+
+
+
+
+        <div class="rightPanel panel">
+            <div class="headingDiv">
+                <h2>Timer</h2>
+            </div>
+
+            <div class="timerPanel">
+
+                <div class="timerOptions">
+                    <button class="optionBtn">Work</button>
+                    <button class="optionBtn">Break</button>
+                    <button class="optionBtn">long Break</button>
+                </div>
+
+                <p id="timer">
+                    25:00
+                </p>
+
+                <div class="timerControls">
+                    <button id="startTimerBtn">start</button>
+                    <button id="restartTimerBtn">Restart</button>
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+
+
+<script src="addProject.js"></script>
+<script src="index.js"></script>
+</body>
+
+</html>

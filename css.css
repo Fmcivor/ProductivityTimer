@@ -1,41 +1,58 @@
 :root {
-  /* ===== Base ===== */
-  --color-bg: #0D1117;               /* App background */
-  --color-panel: #161B22;            /* Panels (projects, tasks, timer) */
-  --color-panel-contrast: #1A1F27;   /* Optional contrast section */
-  --color-divider: #30363D;          /* Dividers / borders */
+    /* ===== Base ===== */
+    --color-bg: #0a0a0a;
+    /* App background */
+    --color-panel: #161B22;
+    /* Panels (projects, tasks, timer) */
+    --color-panel-contrast: #1A1F27;
+    /* Optional contrast section */
+    --color-divider: #30363D;
+    /* Dividers / borders */
 
-  /* ===== Projects Panel ===== */
-  --color-project-row: #1A1F27;      /* Default project row */
-  --color-project-row-hover: #1E242C;/* Hover / pressed */
-  --color-project-row-active: #1F6FEB;/* Selected project */
-  --color-project-accent: #58A6FF;   /* Accent line or icon */
+    /* ===== Projects Panel ===== */
+    --color-project-row: #262626;
+    /* Default project row */
+    --color-project-row-hover: #1E242C;
+    /* Hover / pressed */
+    --color-project-row-active: #1F6FEB;
+    /* Selected project */
+    --color-project-accent: #58A6FF;
+    /* Accent line or icon */
 
-  /* ===== Text ===== */
-  --color-text-primary: #C9D1D9;     /* Main text */
-  --color-text-secondary: #8B949E;   /* Secondary text */
-  --color-text-disabled: #484F58;    /* Completed / disabled */
+    /* ===== Text ===== */
+    --color-text-primary: #C9D1D9;
+    /* Main text */
+    --color-text-secondary: #8B949E;
+    /* Secondary text */
+    --color-text-disabled: #484F58;
+    /* Completed / disabled */
 
-  /* ===== States & Actions ===== */
-  --color-accent: #58A6FF;           /* Buttons, highlights */
-  --color-success: #3FB950;          /* Task complete / timer progress */
-  --color-error: #F85149;            /* Delete / error */
-  --color-hover: #1F6FEB;            /* Hover highlight */
+    /* ===== States & Actions ===== */
+    --color-accent: #4480ff;
+    /* Buttons, highlights */
+    --color-success: #3FB950;
+    /* Task complete / timer progress */
+    --color-error: #F85149;
+    /* Delete / error */
+    --color-hover: #1F6FEB;
+    /* Hover highlight */
 
-  /* ===== Modes ===== */
-  --color-focus-mode: #238636;       /* Focus background */
-  --color-break-mode: #1E4275;       /* Break background */
+    /* ===== Modes ===== */
+    --color-focus-mode: #238636;
+    /* Focus background */
+    --color-break-mode: #1E4275;
+    /* Break background */
 
-  font-size: 10px;
+    font-size: 10px;
 }
 
-*{
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-.wrapper{
+.wrapper {
     width: 100vw;
     height: 100vh;
     display: flex;
@@ -44,15 +61,15 @@
     background-color: var(--color-bg);
 }
 
-.panel{
-    background-color: var(--color-panel);
+.panel {
+    background-color: var(--color-bg);
     height: 100%;
     padding: 3rem 0rem 1rem 0rem;
     border: 1px solid var(--color-text-secondary);
     border-top: none;
 }
 
-.headingDiv{
+.headingDiv {
     border-bottom: 1px solid var(--color-text-secondary);
     width: 100%;
     color: var(--color-text-primary);
@@ -60,12 +77,12 @@
     text-align: left;
 }
 
-.headingDiv h2{
+.headingDiv h2 {
     margin-bottom: 2rem;
     margin-left: 1rem;
 }
 
-.projectsPanel{
+.projectsPanel {
     width: 20%;
     display: flex;
     align-items: center;
@@ -75,7 +92,7 @@
 }
 
 
-#projectsList{
+#projectsList {
     display: flex;
     width: 100%;
     height: 75%;
@@ -83,27 +100,32 @@
     align-items: center;
     overflow: auto;
     margin-bottom: 1rem;
+    margin-top: 2rem;
+    gap: 2rem;
 }
 
-.projectBtn{
-    width: 100%;
+.projectBtn {
+    width: 90%;
+    font-size: 1.6rem;
     background-color: var(--color-project-row);
-    color: var(--color-text-secondary);
+    color: var(--color-text-primary);
     border: none;
-    padding: 1.6rem;
+    padding: 1.2rem;
+    border-radius: 10px;
     cursor: pointer;
     transition: 0.2s ease-in-out background-color, 0.2s ease-in-out color;
 }
 
-.projectBtn:hover{
+.projectBtn:hover {
     background-color: var(--color-project-row-active);
     color: var(--color-project-accent);
 }
 
-#addProjectBtn{
+#addProjectBtn {
     width: 90%;
-    background-color: var(--color-project-accent);
+    background-color: var(--color-accent);
     color: var(--color-text-primary);
+    border-radius: 5px;
     border: none;
     padding: 1rem;
     cursor: pointer;
@@ -111,12 +133,12 @@
 }
 
 
-.middlePanel{
+.middlePanel {
     width: 55%;
     border-right: none;
 }
 
-#projectPanel{
+#projectPanel {
     width: 100%;
     height: 90%;
     display: flex;
@@ -124,16 +146,17 @@
     align-items: center;
 }
 
-#addTaskForm{
+#addTaskForm {
     margin-top: 2.4rem;
     width: 90%;
     display: flex;
     justify-content: flex-start;
-    gap:1.6rem;
+    gap: 1.6rem;
     cursor: pointer;
 }
 
-#taskNameInput, #projectNameInput{
+#taskNameInput,
+#projectNameInput {
     flex: 1;
     background-color: var(--color-project-row);
     border: 1px solid var(--color-text-secondary);
@@ -142,15 +165,18 @@
     border-radius: 5px;
 }
 
-#addTaskBtn{
-    background-color: var(--color-project-accent);
+#addTaskBtn {
+    background-color: var(--color-accent);
+    color: var(--color-text-primary);
+    font-weight: bold;
+    font-size: 1.6rem;
     width: 5%;
     height: 100%;
     border-radius: 5px;
     border: none;
 }
 
-#taskList{
+#taskList {
     margin-top: 2.4rem;
     width: 90%;
     height: 100%;
@@ -159,28 +185,28 @@
     gap: 1.6rem;
 }
 
-.task{
+.task {
     width: 100%;
     background-color: var(--color-project-row);
     padding: 0.5rem;
-    height:8%;
+    height: 8%;
     display: flex;
     align-items: center;
     gap: 1.6rem;
 }
 
-.taskName{
+.taskName {
     flex: 1;
     color: var(--color-text-primary);
     font-size: 1.8rem;
 }
 
 
-.deleteTaskBtn{
+.deleteTaskBtn {
     height: 100%;
     width: 4%;
     background-color: transparent;
-    border:none;
+    border: none;
     color: var(--color-error);
     font-size: 1.8rem;
     cursor: pointer;
@@ -191,7 +217,7 @@
 /* add project */
 
 
-#addProjectPanel{
+#addProjectPanel {
     width: 100%;
     height: 90%;
     display: none;
@@ -200,18 +226,18 @@
 }
 
 
-#addProjectForm{
+#addProjectForm {
     margin-top: 2.4rem;
     width: 90%;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap:1.6rem;
+    gap: 1.6rem;
     cursor: pointer;
 }
 
 
-#saveProjectBtn{
+#saveProjectBtn {
     width: 20%;
     padding: 1rem;
     border-radius: 10px;
@@ -237,48 +263,94 @@
 
 
 
-.rightPanel{
+.rightPanel {
     width: 25%;
 }
 
-.timerPanel{
+.timerPanel {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     width: 100%;
     height: 94%;
-    gap:2.4rem;
+    gap: 2.4rem;
 }
 
-#timer{
+#timer {
     font-size: 9rem;
-    color: var(--color-text-primary);
     font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Courier New', monospace;
-    font-weight: 525;
+    font-weight: 550;
 }
 
-.timerControls{
+.timerControls {
     display: flex;
     gap: 1.6rem;
     justify-content: center;
 }
 
-.timerOptions{
+.timerOptions {
     display: flex;
-    gap: 0;
+    gap: 1rem;
     justify-content: center;
     width: 100%;
 }
 
-.optionBtn{
-    background-color: var(--color-accent);
-    padding: 0.2rem 1rem 0.2rem 1rem;
+.optionBtn {
+    background-color: var(--color-project-row);
+    border-radius: 5px;
+    padding: 1rem 2rem 1rem 2rem;
+    color: var(--color-text-secondary);
     border: none;
-    width: 25%;
 }
 
-.selectedTimer{
-    background-color: var(--color-project-row-active);
+#workBtn:hover {
+    background-color: #2563EB;
 }
 
+.workSelected {
+    background-color: var(--color-accent);
+    color: var(--color-text-primary);
+}
+
+.breakSelected{
+    background-color: #00bd85;
+    color: var(--color-text-primary);
+}
+
+.longBreakSelected{
+    background-color: #9a71ff;
+    color: var(--color-text-primary);
+}
+
+.workSelectedTimer {
+    color: var(--color-accent);
+}
+
+.breakSelectedTimer{
+    color: #00bd85;
+}
+
+.longBreakSelectedTimer{
+    color: #9a71ff;
+}
+
+
+
+#startTimerBtn{
+    background-color: oklch(.727 .195 142.496);
+    color: var(--color-text-primary);
+    padding: 1rem 3rem 1rem 3rem;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+#restartTimerBtn{
+    background-color: #f49300;
+    color: var(--color-text-primary);
+    padding: 1rem 3rem 1rem 3rem;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+}

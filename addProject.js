@@ -166,15 +166,12 @@ let timer = null;
 
 document.getElementById('startTimerBtn').addEventListener('click', function (e) {
     let totalTime = e.target.value * 60;
-    totalTime = 10;
-    document.getElementById('timer').style.color = "var(--color-text-primary)";
+
     timer = setInterval(() => {
         if (totalTime > 0) {
             totalTime -= 1;
             updateTimer(totalTime);
-            if (totalTime ==0) {
-                document.getElementById('timer').style.color = "var(--color-focus-mode)";
-            }
+            
         }
         else {
             clearInterval(timer);
@@ -202,18 +199,19 @@ const timerOptionBtns = document.querySelectorAll(".optionBtn");
 timerOptionBtns.forEach(element => {
     element.addEventListener('click', function (e) {
         timerOptionBtns.forEach(btn => {
-            btn.classList.remove('selectedTimer');
+            btn.classList.remove(`${btn.id}Selected`);
+            document.getElementById('timer').classList.remove(`${btn.id}SelectedTimer`);
         });
 
-        e.target.classList.add('selectedTimer');
+        e.target.classList.add(`${e.target.id}Selected`);
         document.getElementById('startTimerBtn').value = e.target.value;
         let minutes = Math.floor(e.target.value * 60 / 60);
         let seconds = e.target.value * 60 % 60;
 
         let outputString = minutes.toString().padStart(2, "0") + ":" + seconds.toString().padStart(2, "0");
         document.getElementById('timer').textContent = outputString;
+        document.getElementById('timer').classList.add(`${e.target.id}SelectedTimer`);
         clearInterval(timer);
-        document.getElementById('timer').style.color = "var(--color-text-primary)";
 
     });
 });
@@ -225,7 +223,6 @@ document.getElementById('restartTimerBtn').addEventListener('click', function ()
 
     let outputString = minutes.toString().padStart(2, "0") + ":" + seconds.toString().padStart(2, "0");
     document.getElementById('timer').textContent = outputString;
-    document.getElementById('timer').style.color = "var(--color-text-primary)";
 
     clearInterval(timer);
 })

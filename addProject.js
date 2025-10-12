@@ -163,23 +163,42 @@ function completeTask(taskIndex, projectIndex) {
 
 // timer
 let timer = null;
+let previousTime = null;
+let totalTime = null;
 
 document.getElementById('startTimerBtn').addEventListener('click', function (e) {
-    let totalTime = e.target.value * 60;
-
-    timer = setInterval(() => {
-        if (totalTime > 0) {
-            totalTime -= 1;
-            updateTimer(totalTime);
-            
-        }
-        else {
-            clearInterval(timer);
-            
+    
+    if (timerActive == false) {
+        timerActive = true;
+        totalTime = previousTime
+        if (previousTime == null) {
+            totalTime = e.target.value * 60;
         }
 
+        e.target.textContent = "Pause";
+        
 
-    }, 1000);
+        timer = setInterval(() => {
+            if (totalTime > 0) {
+                totalTime -= 1;
+                updateTimer(totalTime);
+
+            }
+            else {
+                clearInterval(timer);
+
+            }
+
+
+        }, 1000);
+    }
+    else{
+        previousTime = totalTime;
+        clearInterval(timer);
+        timerActive = false;
+        e.target.textContent = "Start";
+    }
+    
 });
 
 
@@ -208,21 +227,30 @@ timerOptionBtns.forEach(element => {
         let minutes = Math.floor(e.target.value * 60 / 60);
         let seconds = e.target.value * 60 % 60;
 
+
+
         let outputString = minutes.toString().padStart(2, "0") + ":" + seconds.toString().padStart(2, "0");
         document.getElementById('timer').textContent = outputString;
         document.getElementById('timer').classList.add(`${e.target.id}SelectedTimer`);
-        clearInterval(timer);
+        restartTimer();
 
     });
 });
 
 document.getElementById('restartTimerBtn').addEventListener('click', function () {
+    restartTimer();
+})
+
+
+function restartTimer(){
     let time = document.getElementById('startTimerBtn').value;
     let minutes = Math.floor(time * 60 / 60);
     let seconds = time * 60 % 60;
 
     let outputString = minutes.toString().padStart(2, "0") + ":" + seconds.toString().padStart(2, "0");
     document.getElementById('timer').textContent = outputString;
-
+    document.getElementById('startTimerBtn').textContent = 'Start';
+    timerActive = false;
+    previousTime = null;
     clearInterval(timer);
-})
+}

@@ -1,5 +1,6 @@
 
 let projects = [];
+let timerActive = false;
 
 
 document.addEventListener('DOMContentLoaded',function(){

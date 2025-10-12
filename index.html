@@ -30,68 +30,69 @@
         </div>
 
 
+        <div class="rightWrapper">
+            <div class="panel middlePanel">
+                <div class="headingDiv">
+                    <h2 id="middleHeading">Project 1</h2>
+                </div>
 
-        <div class="panel middlePanel">
-            <div class="headingDiv">
-                <h2 id="middleHeading">Project 1</h2>
-            </div>
+
+                <div id="projectPanel">
+                    <form id="addTaskForm">
+                        <input type="text" name="taskName" id="taskNameInput" placeholder="Add a new task ...">
+                        <button id="addTaskBtn">+</button>
+                    </form>
+
+                    <div id="taskList">
+
+                    </div>
+                </div>
 
 
-            <div id="projectPanel">
-                <form id="addTaskForm">
-                    <input type="text" name="taskName" id="taskNameInput" placeholder="Add a new task ...">
-                    <button id="addTaskBtn" >+</button>
-                </form>
-                
-                <div id="taskList">
-                    
+
+                <div id="addProjectPanel">
+                    <form id="addProjectForm">
+                        <input type="text" name="projectName" id="projectNameInput" placeholder="Enter Project Name">
+                        <button id="saveProjectBtn">Add Project</button>
+                    </form>
                 </div>
             </div>
 
+            <div class="rightPanel panel">
+                <div class="headingDiv">
+                    <h2>Timer</h2>
+                </div>
+
+                <div class="timerPanel">
+
+                    <div class="timerOptions">
+                        <button id="work" class="optionBtn selectedTimer" value="25">Work</button>
+                        <button id="break" class="optionBtn" value="5">Break</button>
+                        <button id="longBreak" class="optionBtn" value="15">long Break</button>
+                    </div>
+
+                    <p id="timer">
+                        25:00
+                    </p>
+
+                    <div class="timerControls">
+                        <button id="startTimerBtn" value="25">start</button>
+                        <button id="restartTimerBtn">Restart</button>
+                    </div>
+
+                </div>
 
 
-            <div id="addProjectPanel">
-                <form id="addProjectForm">
-                    <input type="text" name="projectName" id="projectNameInput" placeholder="Enter Project Name">
-                    <button id="saveProjectBtn">Add Project</button>
-                </form>
             </div>
+
         </div>
 
 
-
-
-        <div class="rightPanel panel">
-            <div class="headingDiv">
-                <h2>Timer</h2>
-            </div>
-
-            <div class="timerPanel">
-
-                <div class="timerOptions">
-                    <button id="work" class="optionBtn selectedTimer" value="25">Work</button>
-                    <button id="break"class="optionBtn" value="5">Break</button>
-                    <button id="longBreak" class="optionBtn" value="15">long Break</button>
-                </div>
-
-                <p id="timer">
-                    25:00
-                </p>
-
-                <div class="timerControls">
-                    <button id="startTimerBtn" value="25">start</button>
-                    <button id="restartTimerBtn">Restart</button>
-                </div>
-
-            </div>
-
-
-        </div>
     </div>
 
 
-<script src="addProject.js"></script>
-<script src="index.js"></script>
+    <script src="addProject.js"></script>
+    <script src="index.js"></script>
 </body>
 
 </html>
